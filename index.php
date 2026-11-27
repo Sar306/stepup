@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,14 +7,14 @@
   <title>StepUp Store</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/main.css">
   <link rel="icon" href="iconbrowser/Shoes Icon Browser.jpg">
 </head>
 <body>
   <header class="main-header">
     <div class="navbar">
       <div class="left-nav">
-        <a href="index.html" class="logo">STEP UP</a>
+        <a href="index.php" class="logo">STEP UP</a>
       </div>
 
       <div class="center-nav">
@@ -23,18 +24,15 @@
         </form>
       </div>
       <div class="right-nav">
-        <a href="login.html"><img src="icons/icons8-log-in-32.png" alt="">Login</a>
+        <?php if (isset($_SESSION['nama'])): ?>
+          <a href="#">Halo, <?= htmlspecialchars($_SESSION['nama']) ?></a>
+          <a href="koneksi/logout.php"><img src="icons/icons8-log-out-30.png"> Logout</a>
+        <?php else: ?>
+          <a href="login.php"><img src="icons/icons8-log-in-32.png" alt="">Login</a>
+        <?php endif; ?>
         <a href="keranjang.html"><img src="icons/icons8-shopping-basket-32.png" alt="">Keranjang</a>
       </div>
     </div>
-
-    <nav class="categories">
-      <ul>
-        <li><a href="men.html">Men</a></li>
-        <li><a href="women.html">Women</a></li>
-        <li><a href="kids.html">Kids</a></li>
-      </ul>
-    </nav>
   </header>
     <main>
       <section class="hero">
@@ -82,15 +80,127 @@
 
       <section class="product" id="katalog">
         <div class="section-head">
-          <h2>Produk Terbaru</h2>
+          <h2>Men Categories</h2>
         </div>
         <div class="product-grid">
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas Ballet Shoe Jennie.webp" alt="Ballet Shoes Jennie">
+              <img src="Images Men/Puma Suede.webp" alt="Ballet Shoes Jennie">
             </div>
             <div class="product-info">
-              <p class="product-category">Perempuan</p>
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">Puma Suede </h3>
+              <p class="product-price">Rp 2.400.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/adidas Samba White Black.jpg" alt="Sneakers Classic">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Samba White Black</h3>
+              <p class="product-price">Rp 1.260.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/Adidas SL2.jpg" alt="Adidas Spezial">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Original SL 72 OG W Silhouette</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/adidas Samba White.jpg" alt="Adidas Superstar Black">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Samba White</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/Adidas Superstar White.jpg" alt="Adidas SL 72 OG W Silhouette">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Originals Superstar White</h3>
+              <p class="product-price">Rp 1.280.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/Converse 70 chuck.webp" alt="Sneakers Classic">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">Converse 70 Chuck</h3>
+              <p class="product-price">Rp 1.729.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Men/New Balance 9060 Brown.webp" alt="Converse 70 Chuck High">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">New Balance 9060 Brown</h3>
+              <p class="product-price">Rp 1.399.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="IMages Men/Adidas Spezial.jpg" alt="Adidas Superstar White">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Spezial Blue</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="product" id="katalog">
+        <div class="section-head">
+          <h2>Women Categories</h2>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Women/Adidas Ballet Shoe Jennie.webp" alt="Ballet Shoes Jennie">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sport</p>
               <h3 class="product-name">ADIDAS ORIGINALS BY JENNIE SUPERSTAR SQ BALLET SHOES</h3>
               <p class="product-price">Rp 2.400.000</p>
             </div>
@@ -100,11 +210,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas SL.jpg" alt="Sneakers Classic">
+              <img src="Images Women/Adidas Samba Ballet.png" alt="Sneakers Classic">
             </div>
             <div class="product-info">
-              <p class="product-category">Sneakers</p>
-              <h3 class="product-name">adidas Originals SL 72 OG W Silhouette</h3>
+              <p class="product-category">Sport</p>
+              <h3 class="product-name">adidas Samba Ballet</h3>
               <p class="product-price">Rp 1.260.000</p>
             </div>
             <div class="keranjang">
@@ -113,11 +223,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas Spezial.jpg" alt="Adidas Spezial">
+              <img src="Images Women/ADIDAS SAMBA OG W.png" alt="Adidas Spezial">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
-              <h3 class="product-name">adidas Spezial</h3>
+              <h3 class="product-name">adidas Samba OG W</h3>
               <p class="product-price">Rp 1.900.000</p>
             </div>
             <div class="keranjang">
@@ -126,11 +236,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas Superstar Black.jpg" alt="Adidas Superstar Black">
+              <img src="Images Women/adidas tokyo women's sneakers - white.jpg" alt="Adidas Superstar Black">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
-              <h3 class="product-name">adidas Originals Superstar Black</h3>
+              <h3 class="product-name">adidas Tokyo Women’s Sneakers - White</h3>
               <p class="product-price">Rp 1.900.000</p>
             </div>
             <div class="keranjang">
@@ -139,11 +249,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas SL2.jpg" alt="Adidas SL 72 OG W Silhouette">
+              <img src="Images Women/Converse Chuck Taylor All Star Lift.jpg" alt="Adidas SL 72 OG W Silhouette">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
-              <h3 class="product-name">adidas Originals SL 72 OG W Silhouette</h3>
+              <h3 class="product-name">Converse Chuck Taylor All Star Lift</h3>
               <p class="product-price">Rp 1.280.000</p>
             </div>
             <div class="keranjang">
@@ -152,7 +262,119 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Air Jordan.webp" alt="Sneakers Classic">
+              <img src="Images Women/NB 983 unisex sneakers - pink.jpg" alt="Sneakers Classic">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">New Balance 983 Unisex Sneakers - Pink</h3>
+              <p class="product-price">Rp 1.729.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Women/HOKA Bondi 9.webp" alt="Converse 70 Chuck High">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">HOKA Bondi 9</h3>
+              <p class="product-price">Rp 1.399.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Women/Converse Run Star Trainer.jpg" alt="Adidas Superstar White">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">Converse Run Star Trainer</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="product" id="katalog">
+        <div class="section-head">
+          <h2>Kids Categories</h2>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/adidas adistar control 5 led disney kids' play schol sneakers.jpg" alt="Ballet Shoes Jennie">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Adistar Control 5 LED Disney Kids’ Play School Sneakers</h3>
+              <p class="product-price">Rp 2.400.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/adidas samba jane c kids' play school sneakers.jpg" alt="Sneakers Classic">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Samba Jane C Kids’ Play School Sneakers</h3>
+              <p class="product-price">Rp 1.260.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/Adidas Samba Kids Toy Story.jpg" alt="Adidas Spezial">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Samba Kids Toy Story</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/ADIDAS SAMBA KIDS WHITE.jpg" alt="Adidas Superstar Black">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">adidas Samba Kids White</h3>
+              <p class="product-price">Rp 1.900.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/Converse ctas easy-on mystical rainbows unisex's sneakers.jpg" alt="Adidas SL 72 OG W Silhouette">
+            </div>
+            <div class="product-info">
+              <p class="product-category">Sneakers</p>
+              <h3 class="product-name">Converse CTAS Easy-On Mystical Rainbows Unisex Sneakers</h3>
+              <p class="product-price">Rp 1.280.000</p>
+            </div>
+            <div class="keranjang">
+              <a href="">Tambah ke Keranjang</a>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-img">
+              <img src="Images Kids/New Balance 574 Hook & Loop Boys Play School Sneakers.jpg" alt="Sneakers Classic">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
@@ -165,11 +387,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Converse 70 chuck.webp" alt="Converse 70 Chuck High">
+              <img src="Images Kids/Nike jordan spizike low kids' grade school basketball shoes.jpg" alt="Converse 70 Chuck High">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
-              <h3 class="product-name">Converse Chuck 70 High</h3>
+              <h3 class="product-name">Nike Jordan Spizike Low Kids’ Grade School Basketball Shoes</h3>
               <p class="product-price">Rp 1.399.000</p>
             </div>
             <div class="keranjang">
@@ -178,11 +400,11 @@
           </article>
           <article class="product-card">
             <div class="product-img">
-              <img src="Produk Image 1/Adidas Superstar White.jpg" alt="Adidas Superstar White">
+              <img src="Images Kids/Skechers Max Run Girl's Lifestyle Shoes.jpg" alt="Adidas Superstar White">
             </div>
             <div class="product-info">
               <p class="product-category">Sneakers</p>
-              <h3 class="product-name">adidas Originals Superstar White</h3>
+              <h3 class="product-name">Skechers Max Run Girl’s Lifestyle Shoes</h3>
               <p class="product-price">Rp 1.900.000</p>
             </div>
             <div class="keranjang">
@@ -344,16 +566,5 @@
       </div>
     </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  <script>
-    document.querySelectorAll('.keranjang a, a.feature-keranjang').forEach(link => {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        fetch(this.href).then(() => {
-          let badge = document.getElementById('cart-badge');
-          badge.innerText = parseInt(badge.innerText) + 1;
-        });
-      });
-    });
-  </script>
 </body>
 </html>

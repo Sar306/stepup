@@ -83,39 +83,9 @@ body {
   height: 20px;
 }
 
-.categories {
-  border-top: 1px solid rgb(240, 240, 240);
-}
-
-.categories ul {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  list-style: none;
-  margin: 0;
-  padding: 12px 32px;
-}
-
-.categories a {
-  display: block;
-  white-space: nowrap;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgb(17, 17, 17);
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
-}
-
-.categories a:hover {
-  border-bottom-color: rgb(17, 17, 17);
-}
-
 .hero {
   padding: 0 32px;
-  margin-top: 24px;
+  margin: 0px;
 }
 
 .carousel {
